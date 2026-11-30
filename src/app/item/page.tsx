@@ -3,11 +3,13 @@ import styles from "./item.module.css";
 import BottomNav from "@/components/BottomNav";
 import { getUserTags } from "@/lib/db/tags";
 import { getUserCategories } from "@/lib/db/categories";
+import { requireUserId } from "@/lib/auth-session";
 
 export default async function Item() {
-  const categories = await getUserCategories(1); // Replace 1 with the actual user ID
+  const userId = await requireUserId();
+  const categories = await getUserCategories(userId);
 
-  const tags = await getUserTags(1); // Replace 1 with the actual user ID
+  const tags = await getUserTags(userId);
 
   return (
     <div className={styles.page}>

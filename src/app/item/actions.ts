@@ -3,19 +3,53 @@
 import { FoodInput } from "@/types";
 import { createItem, updateItem } from "@/lib/db/items";
 import { revalidatePath } from "next/cache";
+import { getCurrentUserId } from "@/lib/auth-session";
 
-export async function updateFood(item: FoodInput, itemId: number) {
+const validateFoodInput = (item: FoodInput): FoodInput => {
+  if (typeof item.name !== "string") {
+    throw new Error("Invalid food name");
+  }
   const nameTrimmed = item.name.trim();
-
+  const validatedItem = { ...item };
+  validatedItem.name = nameTrimmed;
   if (!nameTrimmed || nameTrimmed.length > 150) {
     throw new Error("Invalid food name");
   }
-  const userId = 1; // Replace with actual user ID from session or authentication context
+  if (typeof item.isAvailable !== "boolean") {
+    throw new Error("Invalid isAvailable value");
+  }
+  if (typeof item.isOnGroceryList !== "boolean") {
+    throw new Error("Invalid isOnGroceryList value");
+  }
+  if (
+    !Array.isArray(item.categoryIds) ||
+    !item.categoryIds.every((id) => Number.isSafeInteger(id) && id > 0)
+  ) {
+    throw new Error("Invalid categoryIds value");
+  }
+  if (
+    !Array.isArray(item.tagIds) ||
+    !item.tagIds.every((id) => Number.isSafeInteger(id) && id > 0)
+  ) {
+    throw new Error("Invalid tagIds value");
+  }
+  return validatedItem;
+};
+
+export async function updateFood(item: FoodInput, itemId: number) {
+  item = validateFoodInput(item);
+  if (!Number.isSafeInteger(itemId) || itemId <= 0) {
+    throw new Error("Invalid item ID");
+  }
+  const userId = await getCurrentUserId();
+  if (!userId) {
+    throw new Error("User not authenticated");
+  }
 
   const updatedItem = await updateItem(
     userId,
     itemId,
-    nameTrimmed,
+    item.name,
     item.isAvailable,
     item.isOnGroceryList,
     item.categoryIds,
@@ -28,16 +62,16 @@ export async function updateFood(item: FoodInput, itemId: number) {
 }
 
 export async function createFood(item: FoodInput) {
-  const nameTrimmed = item.name.trim();
+  item = validateFoodInput(item);
 
-  if (!nameTrimmed || nameTrimmed.length > 150) {
-    throw new Error("Invalid food name");
+  const userId = await getCurrentUserId();
+  if (!userId) {
+    throw new Error("User not authenticated");
   }
-  const userId = 1; // Replace with actual user ID from session or authentication context
 
   const createdItem = await createItem(
     userId,
-    nameTrimmed,
+    item.name,
     item.isAvailable,
     item.isOnGroceryList,
     item.categoryIds,

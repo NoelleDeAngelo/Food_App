@@ -4,9 +4,21 @@ import Link from "next/link";
 import styles from "./signup.module.css";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function SignupPage() {
   const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
+
+  useEffect(() => {
+    if (session) {
+      router.replace("/menu");
+    }
+  }, [session, router]);
+
+  if (isPending || session) {
+    return null;
+  }
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

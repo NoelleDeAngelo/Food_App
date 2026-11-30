@@ -70,10 +70,10 @@ export async function updateItem(
       isAvailable,
       isOnGroceryList,
       categories: {
-        set: categoryIds.map((id) => ({ id })),
+        set: categoryIds.map((id) => ({ id, userId })),
       },
       tags: {
-        set: tagIds.map((id) => ({ id })),
+        set: tagIds.map((id) => ({ id, userId })),
       },
     },
     include: {
@@ -100,10 +100,10 @@ export async function createItem(
       isOnGroceryList,
       userId,
       categories: {
-        connect: categoryIds.map((id) => ({ id })),
+        connect: categoryIds.map((id) => ({ id, userId })),
       },
       tags: {
-        connect: tagIds.map((id) => ({ id })),
+        connect: tagIds.map((id) => ({ id, userId })),
       },
     },
     include: {

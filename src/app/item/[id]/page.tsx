@@ -5,23 +5,25 @@ import styles from "../item.module.css";
 import BottomNav from "@/components/BottomNav";
 import { notFound } from "next/navigation";
 import FoodForm from "@/components/FoodForm";
+import { requireUserId } from "@/lib/auth-session";
 
 export default async function Item({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const userId = await requireUserId();
   const { id } = await params;
   const itemId = Number(id);
 
-  const item = await getUsersItemById(itemId, 1); // Replace 1 with the actual user ID
+  const item = await getUsersItemById(itemId, userId);
   if (!item) {
     notFound();
   }
 
-  const categories = await getUserCategories(1); // Replace 1 with the actual user ID
+  const categories = await getUserCategories(userId);
 
-  const tags = await getUserTags(1); // Replace 1 with the actual user ID
+  const tags = await getUserTags(userId);
 
   return (
     <div className={styles.page}>

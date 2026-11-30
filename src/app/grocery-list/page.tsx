@@ -4,11 +4,13 @@ import FilterableFoodList from "@/components/FilterableFoodList";
 import { getUserTags } from "@/lib/db/tags";
 import { getUserCategories } from "@/lib/db/categories";
 import { getGroceryListUserItems } from "@/lib/db/items";
+import { requireUserId } from "@/lib/auth-session";
 
 export default async function GroceryListPage() {
-  const items = await getGroceryListUserItems(1);
-  const categories = await getUserCategories(1);
-  const tags = await getUserTags(1);
+  const userId = await requireUserId();
+  const items = await getGroceryListUserItems(userId);
+  const categories = await getUserCategories(userId);
+  const tags = await getUserTags(userId);
 
   return (
     <div className="app_page">

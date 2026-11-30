@@ -4,11 +4,14 @@ import BottomNav from "@/components/BottomNav";
 import { getUserCategories } from "@/lib/db/categories";
 import { getAllUserItems } from "@/lib/db/items";
 import FilterableFoodList from "@/components/FilterableFoodList";
+import { requireUserId } from "@/lib/auth-session";
 
 export default async function Library() {
-  const items = await getAllUserItems(1);
-  const categories = await getUserCategories(1);
-  const tags = await getUserTags(1);
+  const userId = await requireUserId();
+
+  const items = await getAllUserItems(userId);
+  const categories = await getUserCategories(userId);
+  const tags = await getUserTags(userId);
 
   return (
     <div className="app_page">

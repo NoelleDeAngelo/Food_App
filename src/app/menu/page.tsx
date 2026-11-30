@@ -1,14 +1,17 @@
 import styles from "./menu.module.css";
 import BottomNav from "@/components/BottomNav";
+import { requireUserId } from "@/lib/auth-session";
 import { getAvailableUserItems } from "@/lib/db/items";
 import { getUserCategories } from "@/lib/db/categories";
 import { getUserTags } from "@/lib/db/tags";
 import FilterableFoodList from "@/components/FilterableFoodList";
 
 export default async function Menu() {
-  const items = await getAvailableUserItems(1);
-  const categories = await getUserCategories(1);
-  const tags = await getUserTags(1);
+  const userId = await requireUserId();
+
+  const items = await getAvailableUserItems(userId);
+  const categories = await getUserCategories(userId);
+  const tags = await getUserTags(userId);
 
   return (
     <div className="app_page">
