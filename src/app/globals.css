@@ -22,6 +22,10 @@
   --text-secondary: #687067;
   --border: #e7e1d8;
 
+  --terracotta: #b45c36;
+  --terracotta-light: #f5e1d5;
+  --terracotta-hover: #efd0bf;
+
   /* Shape */
   --radius-sm: 8px;
   --radius-md: 14px;

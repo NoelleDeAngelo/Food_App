@@ -1,4 +1,3 @@
-
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -18,7 +17,7 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 
-vi.mock("@/app/item/actions", () => ({
+vi.mock("@/actions/items", () => ({
   createFood: mockCreateFood,
   updateFood: mockUpdateFood,
 }));
@@ -67,9 +66,7 @@ describe("FoodForm", () => {
       />,
     );
 
-    expect(
-      screen.getByRole("textbox", { name: /food name/i }),
-    ).toHaveValue("");
+    expect(screen.getByRole("textbox", { name: /food name/i })).toHaveValue("");
 
     categories.forEach((category) => {
       expect(
@@ -91,9 +88,7 @@ describe("FoodForm", () => {
       screen.getByRole("checkbox", { name: /on grocery list/i }),
     ).not.toBeChecked();
 
-    expect(
-      screen.getByRole("button", { name: /add food/i }),
-    ).toBeDisabled();
+    expect(screen.getByRole("button", { name: /add food/i })).toBeDisabled();
   });
 
   it("populates the edit form with existing food data", () => {
@@ -106,29 +101,34 @@ describe("FoodForm", () => {
       />,
     );
 
-    expect(
-      screen.getByRole("textbox", { name: /food name/i }),
-    ).toHaveValue("Oatmeal");
+    expect(screen.getByRole("textbox", { name: /food name/i })).toHaveValue(
+      "Oatmeal",
+    );
 
-    expect(
-      screen.getByRole("button", { name: "Breakfast" }),
-    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Breakfast" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
 
-    expect(
-      screen.getByRole("button", { name: "Lunch" }),
-    ).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("button", { name: "Lunch" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
 
-    expect(
-      screen.getByRole("button", { name: "Warm" }),
-    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Warm" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
 
-    expect(
-      screen.getByRole("button", { name: "Easy" }),
-    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Easy" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
 
-    expect(
-      screen.getByRole("button", { name: "Cold" }),
-    ).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("button", { name: "Cold" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
 
     expect(
       screen.getByRole("checkbox", { name: /available to eat/i }),
@@ -181,9 +181,7 @@ describe("FoodForm", () => {
     await user.click(warm);
     expect(warm).toHaveAttribute("aria-pressed", "false");
 
-    expect(
-      screen.getByRole("button", { name: /save changes/i }),
-    ).toBeEnabled();
+    expect(screen.getByRole("button", { name: /save changes/i })).toBeEnabled();
   });
 
   // ---------- Form submission ----------
@@ -204,17 +202,11 @@ describe("FoodForm", () => {
       "Toast",
     );
 
-    await user.click(
-      screen.getByRole("button", { name: "Breakfast" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Breakfast" }));
 
-    await user.click(
-      screen.getByRole("button", { name: "Easy" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Easy" }));
 
-    await user.click(
-      screen.getByRole("button", { name: /add food/i }),
-    );
+    await user.click(screen.getByRole("button", { name: /add food/i }));
 
     await waitFor(() => {
       expect(mockCreateFood).toHaveBeenCalledWith({
@@ -253,9 +245,7 @@ describe("FoodForm", () => {
       screen.getByRole("checkbox", { name: /on grocery list/i }),
     );
 
-    await user.click(
-      screen.getByRole("button", { name: /save changes/i }),
-    );
+    await user.click(screen.getByRole("button", { name: /save changes/i }));
 
     await waitFor(() => {
       expect(mockUpdateFood).toHaveBeenCalledWith(

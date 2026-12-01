@@ -7,7 +7,7 @@ import {
 } from "@/types";
 import styles from "./FoodForm.module.css";
 import { useState } from "react";
-import { updateFood, createFood } from "@/app/item/actions";
+import { updateFood, createFood } from "@/actions/items";
 import { useRouter } from "next/navigation";
 
 // TODO: implement a way to add new tags
