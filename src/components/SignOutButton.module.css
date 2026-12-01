@@ -1,0 +1,28 @@
+.button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 10px;
+
+  border: none;
+  border-radius: 12px;
+  background: var(--sage);
+  color: white;
+
+  font-size: 1rem;
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--sage-dark);
+}
+.button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
