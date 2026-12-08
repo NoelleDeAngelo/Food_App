@@ -1,17 +1,28 @@
 "use client";
 
-import { deleteUserTag, updateUserTag } from "@/actions/tags";
-import styles from "./TagCard.module.css";
+import styles from "./OptionCard.module.css";
 import { LuPencil, LuTrash2 } from "react-icons/lu";
 import { useRef, useState } from "react";
 
-export default function TagCard({ name, id }: { name: string; id: number }) {
+export default function OptionCard({
+  name,
+  id,
+  optionName,
+  updateAction,
+  deleteAction,
+}: {
+  name: string;
+  id: number;
+  optionName: string;
+  updateAction: (id: number, name: string) => Promise<void>;
+  deleteAction: (id: number) => Promise<void>;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isPending, setIsPending] = useState(false);
-  const [tagName, setTagName] = useState(name);
+  const [optionValue, setOptionValue] = useState(name);
 
   const handleDelete = async () => {
-    await deleteUserTag(id);
+    await deleteAction(id);
   };
 
   const handleOpenDialog = () => {
@@ -20,31 +31,34 @@ export default function TagCard({ name, id }: { name: string; id: number }) {
 
   const handleCloseDialog = () => {
     dialogRef.current?.close();
-    setTagName("");
+    setOptionValue("");
   };
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsPending(true);
     const formData = new FormData(e.currentTarget);
-    const tagName = formData.get("tagName")?.toString().trim();
-    if (!tagName) {
-      alert("Please enter a tag name.");
+    const optionValue = formData.get("name")?.toString().trim();
+    if (!optionValue) {
+      alert(`Please enter a ${optionName.toLowerCase()} name.`);
+      setIsPending(false);
       return;
     }
     try {
-      await updateUserTag(id, tagName);
+      await updateAction(id, optionValue);
       setIsPending(false);
       handleCloseDialog();
-      setTagName(tagName);
+      setOptionValue(optionValue);
     } catch (error) {
-      console.error("Error updating tag:", error);
-      alert("An error occurred while updating the tag.");
+      console.error(`Error updating ${optionName.toLowerCase()}:`, error);
+      alert(
+        `An error occurred while updating the ${optionName.toLowerCase()}.`,
+      );
       setIsPending(false);
     }
   };
 
   return (
-    <div className={styles.TagCard}>
+    <div className={styles.OptionCard}>
       <h2 className={styles.name}>{name}</h2>
       <button
         className={styles.editButton}
@@ -56,13 +70,12 @@ export default function TagCard({ name, id }: { name: string; id: number }) {
       <dialog ref={dialogRef} className={styles.dialog}>
         <form onSubmit={handleSubmit}>
           <input
-            id="tagName"
             type="text"
-            name="tagName"
+            name="name"
             required
-            aria-label="Tag name"
-            value={tagName}
-            onChange={(e) => setTagName(e.target.value)}
+            aria-label={`${optionName} name`}
+            value={optionValue}
+            onChange={(e) => setOptionValue(e.target.value)}
           />
 
           <div className={styles.buttonRow}>
@@ -79,7 +92,7 @@ export default function TagCard({ name, id }: { name: string; id: number }) {
               className={styles.submitButton}
               disabled={isPending}
             >
-              Save Tag
+              Save {optionName}
             </button>
           </div>
         </form>

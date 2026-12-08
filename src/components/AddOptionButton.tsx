@@ -1,13 +1,18 @@
 "use client";
 
 import { useRef, useState } from "react";
-import styles from "./AddTagButton.module.css";
-import { createUserTag } from "@/actions/tags";
+import styles from "./AddOptionButton.module.css";
 
-export default function AddTagButton() {
+export default function AddOptionButton({
+  optionName,
+  createAction,
+}: {
+  optionName: string;
+  createAction: (name: string) => Promise<void>;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isPending, setIsPending] = useState(false);
-  const [tagName, setTagName] = useState("");
+  const [optionValue, setOptionValue] = useState("");
 
   const handleOpenDialog = () => {
     dialogRef.current?.showModal();
@@ -15,25 +20,28 @@ export default function AddTagButton() {
 
   const handleCloseDialog = () => {
     dialogRef.current?.close();
-    setTagName("");
+    setOptionValue("");
   };
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsPending(true);
     const formData = new FormData(e.currentTarget);
-    const tagName = formData.get("tagName")?.toString().trim();
-    if (!tagName) {
-      alert("Please enter a tag name.");
+    const optionValue = formData.get("name")?.toString().trim();
+    if (!optionValue) {
+      alert(`Please enter a ${optionName.toLowerCase()} name.`);
+      setIsPending(false);
       return;
     }
     try {
-      await createUserTag(tagName);
+      await createAction(optionValue);
       setIsPending(false);
       handleCloseDialog();
-      setTagName("");
+      setOptionValue("");
     } catch (error) {
-      console.error("Error creating tag:", error);
-      alert("An error occurred while creating the tag.");
+      console.error(`Error creating ${optionName.toLowerCase()}:`, error);
+      alert(
+        `An error occurred while creating the ${optionName.toLowerCase()}.`,
+      );
       setIsPending(false);
     }
   };
@@ -41,18 +49,17 @@ export default function AddTagButton() {
   return (
     <>
       <button className={styles.addButton} onClick={handleOpenDialog}>
-        Add Tag
+        Add {optionName}
       </button>
       <dialog ref={dialogRef} className={styles.dialog}>
         <form onSubmit={handleSubmit}>
           <input
-            id="tagName"
             type="text"
-            name="tagName"
+            name="name"
             required
-            aria-label="Tag name"
-            value={tagName}
-            onChange={(e) => setTagName(e.target.value)}
+            aria-label={`${optionName} name`}
+            value={optionValue}
+            onChange={(e) => setOptionValue(e.target.value)}
           />
 
           <div className={styles.buttonRow}>
@@ -69,7 +76,7 @@ export default function AddTagButton() {
               className={styles.submitButton}
               disabled={isPending}
             >
-              Add Tag
+              Add {optionName}
             </button>
           </div>
         </form>
