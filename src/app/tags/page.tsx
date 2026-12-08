@@ -16,12 +16,12 @@ export default async function Tags() {
         Add, edit, and delete tags to describe your foods and make them easier
         to find.
       </p>
+      <AddTagButton />
       <div className={styles.TagsContainer}>
         {tags.map((tag) => (
           <TagCard key={tag.id} name={tag.name} id={tag.id} />
         ))}
       </div>
-      <AddTagButton />
     </div>
   );
 }
