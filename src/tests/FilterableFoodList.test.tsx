@@ -24,6 +24,8 @@ describe("FilterableFoodList", () => {
     {
       id: 1,
       name: "Oatmeal",
+      isAvailable: true,
+      isOnGroceryList: false,
       tags: [
         { id: 1, name: "Warm" },
         { id: 4, name: "Easy" },
@@ -33,6 +35,8 @@ describe("FilterableFoodList", () => {
     {
       id: 2,
       name: "Salad",
+      isAvailable: true,
+      isOnGroceryList: false,
       tags: [
         { id: 2, name: "Cold" },
         { id: 5, name: "Fresh" },
@@ -42,12 +46,16 @@ describe("FilterableFoodList", () => {
     {
       id: 3,
       name: "Steak",
+      isAvailable: true,
+      isOnGroceryList: false,
       tags: [{ id: 3, name: "Hot" }],
       categories: [{ id: 3, name: "Dinner" }],
     },
     {
       id: 4,
       name: "Pasta",
+      isAvailable: true,
+      isOnGroceryList: false,
       tags: [
         { id: 3, name: "Hot" },
         { id: 4, name: "Easy" },
