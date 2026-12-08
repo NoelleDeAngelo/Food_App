@@ -30,7 +30,7 @@ export default function BottomNav() {
         <IoLibraryOutline className={styles.navIcon} />
         <span className={styles.navText}> Library</span>
       </Link>
-      <Link href="/profile" className={styles.navItem}>
+      <Link href="/settings" className={styles.navItem}>
         <IoEllipsisHorizontalSharp className={styles.navIcon} />
         <span className={styles.navText}>More</span>
       </Link>

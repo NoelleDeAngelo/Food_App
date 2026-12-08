@@ -1,0 +1,44 @@
+.settingsLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 1rem 1.25rem;
+  min-height: 56px;
+
+  background-color: var(--surface);
+  border: 1px solid var(--sage-light);
+  border-radius: 12px;
+
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: background-color 150ms ease;
+}
+
+.link:hover {
+  background-color: var(--sage-light);
+}
+
+.link:active {
+  background-color: var(--sage-light);
+}
+
+.link svg {
+  width: 20px;
+  height: 20px;
+  color: var(--sage);
+}
+
+.accountActions {
+  margin-top: 2rem;
+}
