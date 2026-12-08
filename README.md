@@ -64,4 +64,4 @@ Food App is actively under development. The core food collection, Menu, Library,
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the MIT License.

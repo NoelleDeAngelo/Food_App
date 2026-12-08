@@ -45,20 +45,33 @@ export default function AddTagButton() {
       </button>
       <dialog ref={dialogRef} className={styles.dialog}>
         <form onSubmit={handleSubmit}>
-          <label htmlFor="tagName">Tag</label>
           <input
+            id="tagName"
             type="text"
             name="tagName"
             required
+            aria-label="Tag name"
             value={tagName}
             onChange={(e) => setTagName(e.target.value)}
           />
-          <button type="submit" disabled={isPending}>
-            Add Tag
-          </button>
-          <button type="button" onClick={handleCloseDialog}>
-            Cancel
-          </button>
+
+          <div className={styles.buttonRow}>
+            <button
+              type="button"
+              className={styles.cancelButton}
+              onClick={handleCloseDialog}
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              className={styles.submitButton}
+              disabled={isPending}
+            >
+              Add Tag
+            </button>
+          </div>
         </form>
       </dialog>
     </>
