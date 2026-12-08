@@ -1,0 +1,35 @@
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  line-height: 1;
+
+  width: fit-content;
+  min-height: 44px;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+
+  margin-top: -1.5rem;
+  margin-left: -0.25rem;
+  margin-bottom: 0.25rem;
+
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+
+  color: var(--sage);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.backButton svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.backButton span {
+  transform: translateY(0.8px) translateX(-6px);
+}

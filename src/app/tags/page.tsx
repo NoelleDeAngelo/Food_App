@@ -3,6 +3,7 @@ import { requireUserId } from "@/lib/auth-session";
 import styles from "./tags.module.css";
 import { getUserTags } from "@/lib/db/tags";
 import AddTagButton from "@/components/AddTagButton";
+import BackButton from "@/components/BackButton";
 
 export default async function Tags() {
   const userId = await requireUserId();
@@ -11,6 +12,7 @@ export default async function Tags() {
 
   return (
     <div className="app_page">
+      <BackButton />
       <h1>Manage Tags</h1>
       <p className="subheading">
         Add, edit, and delete tags to describe your foods and make them easier
