@@ -7,8 +7,9 @@ import {
 } from "@/types";
 import styles from "./FoodForm.module.css";
 import { useState } from "react";
-import { updateFood, createFood } from "@/actions/items";
+import { updateFood, createFood, deleteFood } from "@/actions/items";
 import { useRouter } from "next/navigation";
+import { IoTrashOutline } from "react-icons/io5";
 
 // TODO: implement a way to add new tags
 
@@ -115,6 +116,30 @@ export default function FoodForm({
       setIsSaving(false);
     }
   }
+
+  //_____ Delete logic _____
+  const handleDelete = async () => {
+    if (!item) {
+      console.error("Cannot delete food without an item");
+      return;
+    }
+
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this food item?",
+    );
+
+    if (!confirmDelete) {
+      return;
+    }
+
+    try {
+      await deleteFood(item.id);
+      console.log("Food deleted successfully");
+      router.back();
+    } catch (error) {
+      console.error("Error deleting food:", error);
+    }
+  };
 
   //_____ Render _____
   return (
@@ -227,6 +252,18 @@ export default function FoodForm({
         >
           {createNewFood ? "Add Food" : "Save Changes"}
         </button>
+        {/* _____ Delete Button _____ */}
+        {!createNewFood && (
+          <button
+            type="button"
+            onClick={handleDelete}
+            className={styles.deleteButton}
+            aria-label="Delete"
+          >
+            <IoTrashOutline />
+            Delete Food
+          </button>
+        )}
       </form>
     </div>
   );

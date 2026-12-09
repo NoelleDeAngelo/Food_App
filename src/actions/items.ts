@@ -1,7 +1,7 @@
 "use server";
 
 import { FoodInput } from "@/types";
-import { createItem, updateItem } from "@/lib/db/items";
+import { createItem, updateItem, deleteItem } from "@/lib/db/items";
 import { revalidatePath } from "next/cache";
 import { getCurrentUserId } from "@/lib/auth-session";
 
@@ -82,3 +82,18 @@ export async function createFood(item: FoodInput) {
   revalidatePath("/grocery-list");
   return createdItem;
 }
+
+export async function deleteFood(itemId: number) {
+  if (!Number.isSafeInteger(itemId) || itemId <= 0) {
+    throw new Error("Invalid item ID");
+  }
+  const userId = await getCurrentUserId();
+  if (!userId) {
+    throw new Error("User not authenticated");
+  }
+
+  await deleteItem(userId, itemId);
+  revalidatePath("/menu");
+  revalidatePath("/library");
+  revalidatePath("/grocery-list");
+};

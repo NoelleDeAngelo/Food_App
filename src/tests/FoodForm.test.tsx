@@ -1,14 +1,15 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import FoodForm from "@/components/FoodForm";
 import type { ItemWithTagsAndCategories } from "@/types";
 
 // Mock Next.js navigation and Server Actions
-const { mockBack, mockCreateFood, mockUpdateFood } = vi.hoisted(() => ({
+const { mockBack, mockCreateFood, mockUpdateFood, mockDeleteFood } = vi.hoisted(() => ({
   mockBack: vi.fn(),
   mockCreateFood: vi.fn(),
   mockUpdateFood: vi.fn(),
+  mockDeleteFood: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
@@ -20,6 +21,7 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/actions/items", () => ({
   createFood: mockCreateFood,
   updateFood: mockUpdateFood,
+  deleteFood: mockDeleteFood,
 }));
 
 describe("FoodForm", () => {
@@ -53,6 +55,11 @@ describe("FoodForm", () => {
     vi.clearAllMocks();
     mockCreateFood.mockResolvedValue({ id: 5 });
     mockUpdateFood.mockResolvedValue(undefined);
+    mockDeleteFood.mockResolvedValue(undefined);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   // ---------- Rendering ----------
@@ -182,6 +189,72 @@ describe("FoodForm", () => {
     expect(warm).toHaveAttribute("aria-pressed", "false");
 
     expect(screen.getByRole("button", { name: /save changes/i })).toBeEnabled();
+  });
+
+  //---------- Delete Food ----------
+
+  it("opens a confirmation when the delete button is clicked", async () => {
+
+    const user = userEvent.setup();
+
+        const mockConfirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+
+        render(
+          <FoodForm
+            createNewFood={false}
+            item={item}
+            allCategories={categories}
+            allTags={tags}
+          />,
+        );
+
+    const deleteButton = screen.getByRole("button", { name: "Delete" });
+    await user.click(deleteButton);
+
+    expect(mockConfirm).toHaveBeenCalledWith(
+      "Are you sure you want to delete this food item?",
+    );
+
+  });
+
+  it("calls the deleteFood action when deletion is confirmed", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    render(
+      <FoodForm
+        createNewFood={false}
+        item={item}
+        allCategories={categories}
+        allTags={tags}
+      />,
+    );
+
+    const deleteButton = screen.getByRole("button", { name: "Delete" });
+    await user.click(deleteButton);
+
+    expect(mockDeleteFood).toHaveBeenCalledWith(1);
+    expect(mockDeleteFood).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not call the deleteFood action when the delete is canceled", async () => {
+
+    const user = userEvent.setup();
+
+    vi.spyOn(window, "confirm").mockReturnValue(false);
+
+        render(
+          <FoodForm
+            createNewFood={false}
+            item={item}
+            allCategories={categories}
+            allTags={tags}
+          />,
+        );
+
+    const deleteButton = screen.getByRole("button", { name: "Delete" });
+    await user.click(deleteButton);
+
+    expect(mockDeleteFood).not.toHaveBeenCalled();
   });
 
   // ---------- Form submission ----------

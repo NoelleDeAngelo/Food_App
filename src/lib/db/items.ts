@@ -114,3 +114,12 @@ export async function createItem(
 
   return newItem;
 }
+
+export async function deleteItem(userId: string, itemId: number) {
+  await prisma.item.delete({
+    where: {
+      id: itemId,
+      userId,
+    },
+  });
+};
