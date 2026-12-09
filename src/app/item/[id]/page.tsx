@@ -27,13 +27,15 @@ export default async function Item({
 
   return (
     <div className={styles.page}>
-      <h1 className={styles.title}>Edit Food</h1>
-      <FoodForm
-        createNewFood={false}
-        item={item}
-        allCategories={categories}
-        allTags={tags}
-      />
+      <main className={styles.content}>
+        <h1 className={styles.title}>Edit Food</h1>
+        <FoodForm
+          createNewFood={false}
+          item={item}
+          allCategories={categories}
+          allTags={tags}
+        />
+      </main>
       <BottomNav />
     </div>
   );

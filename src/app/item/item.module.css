@@ -4,7 +4,13 @@
   align-items: flex-start;
   justify-content: flex-start;
   padding: var(--page-padding);
+  padding-bottom: calc(var(--bottom-nav-height) + 24px);
   min-height: 100dvh;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
 }
 
 .title {
