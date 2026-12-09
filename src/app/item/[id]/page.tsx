@@ -6,6 +6,7 @@ import BottomNav from "@/components/BottomNav";
 import { notFound } from "next/navigation";
 import FoodForm from "@/components/FoodForm";
 import { requireUserId } from "@/lib/auth-session";
+import BackButton from "@/components/BackButton";
 
 export default async function Item({
   params,
@@ -27,6 +28,7 @@ export default async function Item({
 
   return (
     <div className={styles.page}>
+      <BackButton />
       <main className={styles.content}>
         <h1 className={styles.title}>Edit Food</h1>
         <FoodForm
