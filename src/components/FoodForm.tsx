@@ -6,10 +6,12 @@ import {
   FoodInput,
 } from "@/types";
 import styles from "./FoodForm.module.css";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { updateFood, createFood, deleteFood } from "@/actions/items";
 import { useRouter } from "next/navigation";
 import { IoTrashOutline } from "react-icons/io5";
+import { createUserTag } from "@/actions/tags";
+
 
 // TODO: implement a way to add new tags
 
@@ -61,6 +63,33 @@ export default function FoodForm({
       }
       return newSet;
     });
+  };
+
+  //_____ Add Tag logic _____
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [addTagName, setAddTagName] = useState("");
+
+  const handleOpenDialog = () => {
+    dialogRef.current?.showModal();
+  };
+
+  const handleCloseDialog = () => {
+    dialogRef.current?.close();
+  };
+  const handleAddTag = async () => {
+    handleCloseDialog();
+    const tagToAdd = addTagName.trim();
+    if (!tagToAdd) {
+      alert("Please enter a tag name.");
+      return;
+    }
+    try {
+      await createUserTag(tagToAdd);
+      await setAddTagName("");
+    } catch (error) {
+      console.error("Error creating tag:", error);
+      alert("An error occurred while creating the tag.");
+    }
   };
 
   //_____Toggle logic_____
@@ -204,9 +233,38 @@ export default function FoodForm({
                 </button>
               );
             })}
-            <button type="button" className={styles.addTagButton}>
+            <button
+              type="button"
+              className={styles.addTagButton}
+              onClick={handleOpenDialog}
+            >
               + Add tag
             </button>
+            <dialog className={styles.dialog} ref={dialogRef}>
+              <input
+                type="text"
+                name="newTagName"
+                placeholder="Enter new tag name"
+                value={addTagName}
+                onChange={(e) => setAddTagName(e.target.value)}
+              />
+              <div className={styles.dialogButtonRow}>
+                <button
+                  type="button"
+                  onClick={handleCloseDialog}
+                  className={styles.cancelButton}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleAddTag}
+                  className={styles.submitButton}
+                >
+                  Add Tag
+                </button>
+              </div>
+            </dialog>
           </div>
         </div>
 
