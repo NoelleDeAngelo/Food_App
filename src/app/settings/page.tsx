@@ -6,8 +6,8 @@ import Link from "next/link";
 import BackButton from "@/components/BackButton";
 import { IoChevronForwardOutline } from "react-icons/io5";
 
-export default function Profile() {
-  const userId = requireUserId();
+export default async function Profile() {
+  const userId = await requireUserId();
 
   return (
     <div className="app_page">

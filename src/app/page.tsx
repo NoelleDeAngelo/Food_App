@@ -1,10 +1,14 @@
 
-import styles from "./page.module.css";
 
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <h1>Food App</h1>
-    </div>
-  );
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+
+export default  async function Home() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  redirect(session ? "/menu" : "/login");
 }
+
