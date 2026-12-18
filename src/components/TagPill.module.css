@@ -1,8 +1,11 @@
 .tagPill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
 
   padding: 4px 10px;
+  margin-top: 6px;
+  margin-bottom: 6px;
 
   background-color: var(--lavender);
   color: var(--ink);

@@ -1,9 +1,31 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect,vi } from "vitest";
 import FilterableFoodList from "@/components/FilterableFoodList";
+import type { FoodCardConfig } from "@/types";
+
+
+  vi.mock("@/actions/items", () => ({
+  updateFoodIsAvailable: vi.fn(),
+  updateFoodIsOnGroceryList: vi.fn(),
+}));
+
+  vi.mock("next/navigation", () => ({
+  useRouter: () => ({
+    push: vi.fn(),
+  }),
+}));
+
 
 describe("FilterableFoodList", () => {
+
+  // mock cardConfig
+  const cardConfig: FoodCardConfig = {
+    showTags: true,
+    primaryAction: "edit",
+    actions: ["toggleGrocery", "toggleMenu"],
+  };
+
   // mock categories
   const categories = [
     { id: 1, name: "Breakfast" },
@@ -71,7 +93,7 @@ describe("FilterableFoodList", () => {
 
   it("Shows all items when no category or tag is selected", () => {
     render(
-      <FilterableFoodList categories={categories} items={items} tags={tags} />,
+      <FilterableFoodList categories={categories} items={items} tags={tags} cardConfig={cardConfig} />,
     );
 
     expect(screen.getByText("Oatmeal")).toBeInTheDocument();
@@ -82,7 +104,12 @@ describe("FilterableFoodList", () => {
 
   it("Filters items based on selected category", async () => {
     render(
-      <FilterableFoodList categories={categories} items={items} tags={tags} />,
+      <FilterableFoodList
+        categories={categories}
+        items={items}
+        tags={tags}
+        cardConfig={cardConfig}
+      />,
     );
     const user = userEvent.setup();
 
@@ -97,7 +124,7 @@ describe("FilterableFoodList", () => {
 
   it("Displays all items when 'All' is clicked if no tags are selected", async () => {
     render(
-      <FilterableFoodList categories={categories} items={items} tags={tags} />,
+      <FilterableFoodList categories={categories} items={items} tags={tags} cardConfig={cardConfig} />,
     );
     const user = userEvent.setup();
 
@@ -122,7 +149,7 @@ describe("FilterableFoodList", () => {
 
   it("Shows filter options when the filter button is clicked", async () => {
     render(
-      <FilterableFoodList categories={categories} items={items} tags={tags} />,
+      <FilterableFoodList categories={categories} items={items} tags={tags} cardConfig={cardConfig} />,
     );
 
     const user = userEvent.setup();
@@ -139,7 +166,7 @@ describe("FilterableFoodList", () => {
 
   it("Hides filter options when the filter button is clicked a second time", async () => {
     render(
-      <FilterableFoodList categories={categories} items={items} tags={tags} />,
+      <FilterableFoodList categories={categories} items={items} tags={tags} cardConfig={cardConfig} />,
     );
 
     const user = userEvent.setup();
@@ -167,7 +194,7 @@ describe("FilterableFoodList", () => {
 
   it("Filters items based on one selected tag ", async () => {
     render(
-      <FilterableFoodList categories={categories} items={items} tags={tags} />,
+      <FilterableFoodList categories={categories} items={items} tags={tags} cardConfig={cardConfig} />,
     );
 
     const user = userEvent.setup();
@@ -186,7 +213,7 @@ describe("FilterableFoodList", () => {
 
   it("Filters items based on all selected tags", async () => {
     render(
-      <FilterableFoodList categories={categories} items={items} tags={tags} />,
+      <FilterableFoodList categories={categories} items={items} tags={tags} cardConfig={cardConfig} />,
     );
 
     const user = userEvent.setup();
@@ -215,7 +242,7 @@ describe("FilterableFoodList", () => {
 
   it("Filters by tag and category at the same time", async () => {
     render(
-      <FilterableFoodList categories={categories} items={items} tags={tags} />,
+      <FilterableFoodList categories={categories} items={items} tags={tags} cardConfig={cardConfig}  />,
     );
 
     const user = userEvent.setup();
@@ -237,7 +264,7 @@ describe("FilterableFoodList", () => {
 
   it('Removes selected filter tags when "Clear All" is clicked', async () => {
     render(
-      <FilterableFoodList categories={categories} items={items} tags={tags} />,
+      <FilterableFoodList categories={categories} items={items} tags={tags} cardConfig={cardConfig} />,
     );
 
     const user = userEvent.setup();

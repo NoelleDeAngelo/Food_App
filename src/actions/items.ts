@@ -1,7 +1,7 @@
 "use server";
 
 import { FoodInput } from "@/types";
-import { createItem, updateItem, deleteItem } from "@/lib/db/items";
+import { createItem, updateItem, deleteItem, updateItemIsAvailable, updateItemIsOnGroceryList } from "@/lib/db/items";
 import { revalidatePath } from "next/cache";
 import { getCurrentUserId } from "@/lib/auth-session";
 
@@ -58,6 +58,43 @@ export async function updateFood(item: FoodInput, itemId: number) {
   revalidatePath("/menu");
   revalidatePath("/library");
   revalidatePath("/grocery-list");
+  return updatedItem;
+}
+
+export async function updateFoodIsAvailable(itemId: number, isAvailable: boolean) {
+  if (!Number.isSafeInteger(itemId) || itemId <= 0) {
+    throw new Error("Invalid item ID");
+  }
+  if (typeof isAvailable !== "boolean") {
+    throw new Error("Invalid isAvailable value");
+  }
+  const userId = await getCurrentUserId();
+  if (!userId) {
+    throw new Error("User not authenticated");
+  }
+
+  const updatedItem = await updateItemIsAvailable(itemId, isAvailable, userId);
+  revalidatePath("/menu");
+
+
+  return updatedItem;
+}
+
+export async function updateFoodIsOnGroceryList(itemId: number, isOnGroceryList: boolean) {
+  if (!Number.isSafeInteger(itemId) || itemId <= 0) {
+    throw new Error("Invalid item ID");
+  }
+  if (typeof isOnGroceryList !== "boolean") {
+    throw new Error("Invalid isOnGroceryList value");
+  }
+  const userId = await getCurrentUserId();
+  if (!userId) {
+    throw new Error("User not authenticated");
+  }
+
+  const updatedItem = await updateItemIsOnGroceryList(itemId, isOnGroceryList, userId);
+  revalidatePath("/grocery-list");
+
   return updatedItem;
 }
 

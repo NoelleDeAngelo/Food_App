@@ -21,7 +21,11 @@ export default async function Library() {
         items={items}
         categories={categories}
         tags={tags}
-        showTags={false}
+        cardConfig={{
+          showTags: false,
+          primaryAction: "edit",
+          actions: ["toggleGrocery", "toggleMenu"],
+        }}
         hasSearch={true}
       />
       <BottomNav />

@@ -20,7 +20,11 @@ export default async function GroceryListPage() {
         categories={categories}
         items={items}
         tags={tags}
-        showTags={false}
+        cardConfig={{
+          showTags: false,
+          primaryAction: "checkOff",
+          actions: ["toggleGrocery"],
+        }}
         hasSearch={false}
       />
       <BottomNav />

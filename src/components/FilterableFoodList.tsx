@@ -4,6 +4,7 @@ import type {
   ItemWithTagsAndCategories,
   CategorySummary,
   TagSummary,
+  FoodCardConfig,
 } from "@/types";
 import CategoryChip from "./CategoryChip";
 import FoodCard from "./FoodCard";
@@ -12,19 +13,21 @@ import { useState } from "react";
 import FilterOptions from "./FilterOptions";
 import { LiaSlidersHSolid } from "react-icons/lia";
 
+type FilterableFoodListProps = {
+  categories: CategorySummary[];
+  items: ItemWithTagsAndCategories[];
+  tags: TagSummary[];
+  cardConfig: FoodCardConfig;
+  hasSearch?: boolean;
+};
+
 export default function FilterableFoodList({
   categories,
   items,
   tags,
-  showTags,
+  cardConfig,
   hasSearch,
-}: {
-  categories: CategorySummary[];
-  items: ItemWithTagsAndCategories[];
-  tags: TagSummary[];
-  showTags?: boolean;
-  hasSearch?: boolean;
-}) {
+}: FilterableFoodListProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<CategorySummary | null>(null);
 
@@ -137,10 +140,8 @@ export default function FilterableFoodList({
       {filteredItemsBySearch.map((item) => (
         <FoodCard
           key={item.id}
-          name={item.name}
-          tags={item.tags}
-          id={item.id}
-          showTags={showTags}
+          item={item}
+          cardConfig={cardConfig}
         />
       ))}
     </div>

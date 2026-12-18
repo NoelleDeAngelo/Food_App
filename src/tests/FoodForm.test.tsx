@@ -24,6 +24,10 @@ vi.mock("@/actions/items", () => ({
   deleteFood: mockDeleteFood,
 }));
 
+vi.mock("@/actions/tags", () => ({
+  createUserTag: vi.fn(),
+}));
+
 describe("FoodForm", () => {
   const categories = [
     { id: 1, name: "Breakfast" },

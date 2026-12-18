@@ -21,7 +21,11 @@ export default async function Menu() {
         categories={categories}
         items={items}
         tags={tags}
-        showTags={true}
+        cardConfig={{
+          showTags: true,
+          primaryAction: "edit",
+          actions: [],
+        }}
         hasSearch={false}
       />
       <BottomNav />

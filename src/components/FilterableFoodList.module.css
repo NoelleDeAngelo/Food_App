@@ -73,6 +73,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
+  margin-bottom: var(--space-sm);
 
   min-height: 40px;
   padding: 8px 14px;

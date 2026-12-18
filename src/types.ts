@@ -19,3 +19,9 @@ export type FoodInput = Pick<
   categoryIds: number[];
   tagIds: number[];
 };
+
+export type FoodCardConfig = {
+  showTags: boolean;
+  primaryAction: "edit" | "checkOff";
+  actions: ("toggleGrocery" | "toggleMenu" )[];
+};

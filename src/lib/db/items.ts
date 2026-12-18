@@ -9,6 +9,9 @@ export async function getAllUserItems(userId: string) {
       tags: true,
       categories: true,
     },
+    orderBy: {
+      name: "asc",
+    },
   });
   return items;
 }
@@ -23,6 +26,9 @@ export async function getAvailableUserItems(userId: string) {
       tags: true,
       categories: true,
     },
+    orderBy: {
+      name: "asc",
+    },
   });
   return items;
 }
@@ -36,6 +42,9 @@ export async function getGroceryListUserItems(userId: string) {
     include: {
       tags: true,
       categories: true,
+    },
+    orderBy: {
+      name: "asc",
     },
   });
   return items;
@@ -84,6 +93,30 @@ export async function updateItem(
 
   return updatedItem;
 }
+
+export async function updateItemIsAvailable(itemId: number, isAvailable: boolean, userId: string) {
+
+  const updatedItem = await prisma.item.update({
+    where: { id: itemId },
+    data: {
+      isAvailable,
+    },
+  });
+
+  return updatedItem;
+}
+
+export async function updateItemIsOnGroceryList(itemId: number, isOnGroceryList: boolean, userId: string) {
+  const updatedItem = await prisma.item.update({
+    where: { id: itemId },
+    data: {
+      isOnGroceryList,
+    },
+  });
+
+  return updatedItem;
+}
+
 
 export async function createItem(
   userId: string,

@@ -1,31 +1,81 @@
-import { TagSummary } from "@/types";
+"use client";
+import { ItemWithTagsAndCategories, FoodCardConfig } from "@/types";
 import TagPill from "./TagPill";
 import styles from "./FoodCard.module.css";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { IoRestaurantOutline, IoCartOutline } from "react-icons/io5";
+import { updateFoodIsAvailable, updateFoodIsOnGroceryList } from "@/actions/items";
+
 
 type FoodCardProps = {
-  name: string;
-  tags: TagSummary[];
-  id: number;
-  showTags?: boolean;
+  item: ItemWithTagsAndCategories;
+  cardConfig: FoodCardConfig;
 };
 
 export default function FoodCard({
-  name,
-  tags,
-  id,
-  showTags = false,
+  item,
+  cardConfig
 }: FoodCardProps) {
+
+  const [isChecked, setIsChecked] = useState(false);
+
+
+const router = useRouter();
+
+const handlePrimaryAction = () => {
+  if (cardConfig.primaryAction === "edit") {
+    router.push(`/item/${item.id}`);
+  } else if (cardConfig.primaryAction === "checkOff") {
+    setIsChecked((prev) => !prev);
+  }
+}
+
+const handleToggleMenu = async () => {
+  await updateFoodIsAvailable(item.id, !item.isAvailable);
+
+
+};
+
+const handleToggleGrocery = async () => {
+  await updateFoodIsOnGroceryList(item.id, !item.isOnGroceryList);
+
+};
+
+
   return (
-    <Link href={`/item/${id}`}>
-      <div className={styles.foodCard}>
-        <h2 className={styles.name}>{name}</h2>
+    <div className={styles.foodCard}>
+      <div onClick={handlePrimaryAction} className={styles.info}>
+        <h2 className={`${styles.name} ${isChecked ? styles.checked : ""}`}>
+          {item.name}
+        </h2>
         <div className={styles.tags}>
-          {showTags && tags.map((tag) => (
-            <TagPill key={tag.id} tag={tag} />
-          ))}
+          {cardConfig.showTags &&
+            item.tags.map((tag) => <TagPill key={tag.id} tag={tag} />)}
         </div>
       </div>
-    </Link>
+      <div className={styles.actions}>
+        {cardConfig.actions.includes("toggleMenu") && (
+          <button
+            onClick={handleToggleMenu}
+            className={`${styles.actionButton} ${item.isAvailable ? styles.red : styles.green}`}
+            aria-label={item.isAvailable ? "Remove from menu" : "Add to menu"}
+          >
+            {item.isAvailable ? "−" : "+"}
+            <IoRestaurantOutline />
+          </button>
+        )}
+        {cardConfig.actions.includes("toggleGrocery") && (
+          <button
+            onClick={handleToggleGrocery}
+            className={`${styles.actionButton} ${item.isOnGroceryList ? styles.red : styles.green}`}
+            aria-label={item.isOnGroceryList ? "Remove from grocery list" : "Add to grocery list"}
+          >
+            {item.isOnGroceryList ? "−" : "+"}
+            <IoCartOutline />
+          </button>
+        )}
+      </div>
+    </div>
   );
 }

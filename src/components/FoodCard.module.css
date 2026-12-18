@@ -1,18 +1,57 @@
 .foodCard {
   width: 100%;
-  padding: 16px 10px;
+  padding: 6px 10px;
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-very-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .name {
-  margin-bottom: 8px;
   font-size: 1.1rem;
   font-weight: 600;
+}
+
+.checked {
+  text-decoration: line-through;
+  opacity: 0.5;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 8px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--sage);
+  cursor: pointer;
+  text-decoration: none;
+  background-color: var(--oat);
+  color: var(--sage-dark);
+  transition: background-color 150ms ease;
+}
+.green{
+  color:var(--sage-dark);
+}
+
+.red{
+  color:var(--terracotta);
 }
